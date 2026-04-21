@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+.env.local
+.pytest_cache/
+.ruff_cache/
+*.md

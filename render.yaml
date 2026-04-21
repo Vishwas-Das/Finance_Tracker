@@ -1,0 +1,26 @@
+# Render.com Infrastructure-as-Code.
+# Render reads this on repo connect and creates the service automatically.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: fin-rag
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # "free" tier cold-starts >30s — risks busting
+                             # the 10s latency budget on first request.
+                             # "starter" ($7/mo) stays warm.
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY  # set manually in Render UI — NEVER committed.
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: EMBED_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: INDEX_DIR
+        value: data/index
+      - key: PDF_DIR
+        value: pdfs
+      - key: TOP_K_DEFAULT
+        value: "6"

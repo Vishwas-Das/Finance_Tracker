@@ -1,0 +1,47 @@
+# ── Secrets (never commit) ───────────────────────────────────────────────────
+# Match every .env variant but keep the committed example.
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Generic credential / key files
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+secrets.json
+credentials.json
+service-account*.json
+*.secret
+
+# ── Python ───────────────────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ── Project artefacts ────────────────────────────────────────────────────────
+# NOTE: data/index/ IS committed on purpose — it's 4 MB, deterministic from
+# the PDFs, and committing it means Render deploys don't re-ingest (saving
+# ~2 min per deploy and avoiding free-tier memory pressure during build).
+
+# Hugging Face / sentence-transformers cache.
+.cache/
+hf_cache/
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
