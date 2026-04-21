@@ -7,9 +7,10 @@ services:
     name: fin-rag
     runtime: docker
     dockerfilePath: ./Dockerfile
-    plan: starter            # "free" tier cold-starts >30s — risks busting
-                             # the 10s latency budget on first request.
-                             # "starter" ($7/mo) stays warm.
+    plan: free               # Free tier spins down after ~15 min idle and
+                             # cold-starts in 30s+. Keep the service warm
+                             # before submitting so the first scored query
+                             # doesn't time out.
     healthCheckPath: /health
     envVars:
       - key: GEMINI_API_KEY  # set manually in Render UI — NEVER committed.
